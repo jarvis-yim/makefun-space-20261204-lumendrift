@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Drift — Survey of the Veyra Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <header id="topbar">
+    <div class="brand">LUMEN DRIFT <span>· SSV KESTREL · VEYRA REACH</span></div>
+    <div class="gauges">
+      <div class="gauge"><span id="fuel-text">FUEL 100%</span><div class="bar"><div id="fuel-bar"></div></div></div>
+      <div class="gauge"><span id="hull-text">HULL 100%</span><div class="bar"><div id="hull-bar"></div></div></div>
+    </div>
+    <div class="figures">
+      <div class="figure"><label>SURVEY</label><strong id="survey-text">0</strong></div>
+      <div class="figure"><label>CREDITS</label><strong id="credits-text">0 cr</strong></div>
+      <div class="figure"><label>HOLD</label><strong id="ore-text">0u —</strong></div>
+      <div class="figure"><label>TIME LEFT</label><strong id="time-text">8:00</strong></div>
+      <div class="figure"><label id="charted-text">CHARTED 0/12</label><strong id="objective-text">5,000</strong></div>
+    </div>
+  </header>
+
+  <div id="survey-progress"><div id="survey-bar"></div></div>
+
+  <aside id="log-panel">
+    <h2>DISCOVERY LOG</h2>
+    <ul id="log-list"></ul>
+  </aside>
+
+  <div id="hint-bar"><span id="hint-text"></span></div>
+
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <p class="kicker">MAKE.FUN · BEST SPACE EXPLORATION GAME</p>
+      <h1>LUMEN DRIFT</h1>
+      <p class="sub">Survey of the Veyra Reach</p>
+      <p class="story">One skiff. Nine worlds. Eight minutes on the clock. Chart every
+      planet, mine what it hides, and sell it at Harborlight — but the tanks
+      only stretch so far, and the belt bites. Somewhere out past Halcyon,
+      something is signalling.</p>
+      <button id="start-button">LAUNCH THE KESTREL</button>
+      <p class="controls"><b>W</b> thrust &nbsp; <b>A / D</b> steer &nbsp; <b>S</b> brake &nbsp;
+      <b>E</b> scan &nbsp; <b>SPACE</b> mine &nbsp; <b>Click</b> set course &nbsp;
+      <b>M</b> star chart &nbsp; <b>P</b> pause &nbsp; <b>R</b> restart</p>
+      <p class="goal">Goal: reach <b>5,000 survey value</b> before the shift ends.
+      Scan worlds to chart them, mine their deposits, sell ore at Harborlight.
+      Scoop fuel at Thessaly when the tanks run low.</p>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden">
+    <div class="panel small">
+      <h1>PAUSED</h1>
+      <p class="sub">The Kestrel holds position.</p>
+      <button id="restart-button">RESTART SURVEY</button>
+      <p class="controls">Press <b>P</b> to resume</p>
+    </div>
+  </div>
+
+  <div id="over-screen" class="overlay hidden">
+    <div class="panel">
+      <h1 id="over-title">SURVEY COMPLETE</h1>
+      <ul id="over-stats"></ul>
+      <button id="again-button">FLY AGAIN</button>
+      <p class="controls">Press <b>R</b> to restart</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
